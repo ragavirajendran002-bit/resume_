@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Resume Parser Result</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .main-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .value {
+            color: #444;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        /* SCORE */
+
+        .score-card {
+            background: white;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .score-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .score {
+            font-size: 45px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* MISSING */
+
+        .missing-card {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* SUGGESTIONS */
+
+        .suggestion-card {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* BUTTON */
+
+        .button {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .button a {
+            display: inline-block;
+            background: #333;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .button a:hover {
+            background: #555;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- TITLE -->
+
+    <h1 class="main-title">
+        Resume Details
+    </h1>
+
+
+    <!-- NAME -->
+
+    <div class="card">
+
+        <div class="title">
+            Name
+        </div>
+
+        <div class="value">
+            {{ name }}
+        </div>
+
+    </div>
+
+
+    <!-- EMAIL -->
+
+    <div class="card">
+
+        <div class="title">
+            Email
+        </div>
+
+        <div class="value">
+            {{ email }}
+        </div>
+
+    </div>
+
+
+    <!-- PHONE -->
+
+    <div class="card">
+
+        <div class="title">
+            Phone
+        </div>
+
+        <div class="value">
+            {{ phone }}
+        </div>
+
+    </div>
+
+
+    <!-- LOCATION -->
+
+    <div class="card">
+
+        <div class="title">
+            Location
+        </div>
+
+        <div class="value">
+            {{ location }}
+        </div>
+
+    </div>
+
+
+    <!-- EDUCATION -->
+
+    <div class="card">
+
+        <div class="title">
+            Education
+        </div>
+
+        <div class="value">
+            {{ education }}
+        </div>
+
+    </div>
+
+
+    <!-- SKILLS -->
+
+    <div class="card">
+
+        <div class="title">
+            Skills
+        </div>
+
+        <div class="value">
+            {{ skills }}
+        </div>
+
+    </div>
+
+
+    <!-- PROJECTS -->
+
+    <div class="card">
+
+        <div class="title">
+            Projects
+        </div>
+
+        <div class="value">
+            {{ projects }}
+        </div>
+
+    </div>
+
+
+    <!-- INTERNSHIP -->
+
+    <div class="card">
+
+        <div class="title">
+            Internship
+        </div>
+
+        <div class="value">
+            {{ internship }}
+        </div>
+
+    </div>
+
+
+    <!-- CERTIFICATIONS -->
+
+    <div class="card">
+
+        <div class="title">
+            Certifications
+        </div>
+
+        <div class="value">
+            {{ certifications }}
+        </div>
+
+    </div>
+
+
+    <!-- SCORE -->
+
+    <div class="score-card">
+
+        <div class="score-title">
+            Resume Score
+        </div>
+
+        <div class="score">
+            {{ score }}/100
+        </div>
+
+    </div>
+
+
+    <!-- MISSING INFORMATION -->
+
+    <div class="missing-card">
+
+        <h2>
+            Missing Information
+        </h2>
+
+        {% if missing %}
+
+            <ul>
+
+                {% for item in missing %}
+
+                    <li>
+                        {{ item }}
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>
+                All important sections are available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- SUGGESTIONS -->
+
+    <div class="suggestion-card">
+
+        <h2>
+            Suggestions
+        </h2>
+
+        {% if suggestions %}
+
+            <ul>
+
+                {% for suggestion in suggestions %}
+
+                    <li>
+                        {{ suggestion }}
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>
+                Your resume contains all important sections.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- DOWNLOAD BUTTON -->
+
+    <div class="button">
+
+        <a href="/download">
+            Download Result
+        </a>
+
+    </div>
+
+
+    <!-- UPLOAD AGAIN -->
+
+    <div class="button">
+
+        <a href="/">
+            Upload Another Resume
+        </a>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

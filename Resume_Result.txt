@@ -1,0 +1,37 @@
+
+RESUME PARSER RESULT
+====================
+
+Name: NAME : Pavithra
+Email: pavithra@gmail.com
+Phone: 6380705434
+Location: Coimbatore
+
+EDUCATION
+B.E . Electronics and Communication Engineering 
+Rathinam Technical Campus 
+2027
+
+SKILLS
+Java 
+Phython 
+SQL 
+Embedded Systems 
+C 
+Arduino
+
+PROJECTS
+Smart Home Automation System 
+Developed a home automation system using sensors and Arduino. 
+ 
+IoT Based Temperature Monitoring System 
+Built a temperature monitoring system using sensors and IoT.
+
+INTERNSHIP
+Not found
+
+CERTIFICATIONS
+Embedded Systems Fundamentals 
+Python Programming
+
+RESUME SCORE: 95/100
